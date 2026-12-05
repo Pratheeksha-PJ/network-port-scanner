@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NetScan | Network Port Scanner</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2>NetScan</h2>
+
+            <nav>
+                <a href="/" class="active">Dashboard</a>
+                <a href="#scanner">New Scan</a>
+                <a href="#results">Scan Results</a>
+                <a href="#reports">Reports</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="top-header">
+
+                <h1>Network Port Scanner</h1>
+
+                <p>Monitor and explore your network.</p>
+
+            </header>
+
+
+            <!-- SCANNER FORM -->
+            <section class="scanner-card" id="scanner">
+
+                <h2>Start a New Scan</h2>
+
+                <p>Enter your target details to begin scanning.</p>
+
+                <form method="POST" action="/">
+
+                    <label for="target">Target IP Address</label>
+
+                    <input
+                        type="text"
+                        id="target"
+                        name="target"
+                        placeholder="Example: 127.0.0.1"
+                        value="{{ request.form.get('target', '') }}"
+                        required
+                    >
+
+                    <label for="ports">Port Numbers</label>
+
+                    <input
+                        type="text"
+                        id="ports"
+                        name="ports"
+                        placeholder="Example: 80, 443, 8080"
+                        value="{{ request.form.get('ports', '') }}"
+                        required
+                    >
+
+                    <button type="submit">Start Scan</button>
+
+                </form>
+
+            </section>
+
+
+            <!-- ERROR MESSAGE -->
+            {% if error %}
+
+            <section class="results-card">
+
+                <h2>Scan Error</h2>
+
+                <p>{{ error }}</p>
+
+            </section>
+
+            {% endif %}
+
+
+            <!-- SCAN RESULTS -->
+            {% if scan_data %}
+
+            <section class="results-card" id="results">
+
+                <h2>Scan Results</h2>
+
+                <p>
+                    Target IP:
+                    <strong>{{ scan_data.report.target_ip }}</strong>
+                </p>
+
+                <p>
+                    Scan Date:
+                    {{ scan_data.report.scan_date_time }}
+                </p>
+
+
+                <!-- SUMMARY CARDS -->
+                <div class="summary-grid">
+
+                    <div class="summary-box">
+                        <h3>{{ scan_data.report.summary.total_ports }}</h3>
+                        <p>Total Ports</p>
+                    </div>
+
+                    <div class="summary-box">
+                        <h3>{{ scan_data.report.summary.open_ports }}</h3>
+                        <p>Open Ports</p>
+                    </div>
+
+                    <div class="summary-box">
+                        <h3>{{ scan_data.report.summary.closed_ports }}</h3>
+                        <p>Closed Ports</p>
+                    </div>
+
+                    <div class="summary-box">
+                        <h3>{{ scan_data.report.summary.filtered_ports }}</h3>
+                        <p>Filtered / Unknown</p>
+                    </div>
+
+                </div>
+
+
+                <!-- PORT DETAILS TABLE -->
+                <h3>Port Details</h3>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Port</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for result in scan_data.report.results %}
+
+                        <tr>
+                            <td>{{ result.Port }}</td>
+                            <td>{{ result.Service }}</td>
+                            <td>
+                                <span class="status-badge 
+                                    {% if result.Status == 'OPEN' %}
+                                        status-open
+                                    {% elif result.Status == 'CLOSED' %}
+                                        status-closed
+                                    {% elif result.Status == 'FILTERED / UNKNOWN' %}
+                                        status-filtered
+                                    {% else %}
+                                        status-error
+                                    {% endif %}
+                                ">
+                                    {{ result.Status }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+            <!-- REPORT FILES -->
+            <section class="results-card" id="reports">
+
+                <h2>Generated Reports</h2>
+
+                <p>Download your scan reports below.</p>
+
+                <div class="download-links">
+
+                    <a href="{{ url_for('download_report', filename=scan_data.csv_filename) }}">
+                        Download CSV Report
+                    </a>
+
+                    <a href="{{ url_for('download_report', filename=scan_data.json_filename) }}">
+                        Download JSON Report
+                    </a>
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+        </main>
+
+    </div>
+
+    <script>
+    window.onload = function () {
+        const results = document.getElementById("results");
+
+        if (results) {
+            results.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    };
+</script>
+
+</body>
+
+</html>

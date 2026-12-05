@@ -1,0 +1,340 @@
+
+/* General page styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #E6F0FA;
+    color: #596E83;
+}
+
+/* Main dashboard layout */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 230px;
+    background-color: #F8FAFD;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+    color: #596E83;
+    font-size: 25px;
+    margin-bottom: 45px;
+}
+
+/* Navigation links */
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #71869B;
+    padding: 13px 15px;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background-color: #F2DDE2;
+    color: #596E83;
+}
+
+/* Main content */
+.main-content {
+    flex: 1;
+    padding: 40px;
+}
+
+/* Header */
+.top-header h1 {
+    font-size: 30px;
+    margin: 0 0 10px;
+    color: #596E83;
+}
+
+.top-header p {
+    color: #8295A8;
+    margin: 0;
+}
+
+/* Scanner card */
+.scanner-card {
+    background-color: #FFFFFF;
+    margin-top: 35px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(89, 110, 131, 0.06);
+}
+
+.scanner-card h2 {
+    margin-top: 0;
+    color: #596E83;
+}
+
+.scanner-card p {
+    color: #8295A8;
+}
+
+
+/* Scanner form */
+.scanner-card form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin-top: 30px;
+}
+
+.scanner-card label {
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #596E83;
+}
+
+.scanner-card input {
+    padding: 14px;
+    margin-bottom: 22px;
+    border: 1px solid #DCEAF5;
+    border-radius: 9px;
+    background-color: #F8FAFD;
+    font-size: 15px;
+    outline: none;
+}
+
+.scanner-card input:focus {
+    border-color: #B5CDE0;
+}
+
+.scanner-card button {
+    padding: 14px;
+    background-color: #B5CDE0;
+    color: #465B70;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.scanner-card button:hover {
+    background-color: #A2BED5;
+}
+
+
+/* Results section */
+.results-card {
+    background-color: #FFFFFF;
+    margin-top: 30px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(89, 110, 131, 0.06);
+}
+
+.results-card h2,
+.results-card h3 {
+    color: #596E83;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.summary-box {
+    background-color: #E6F0FA;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.summary-box h3 {
+    font-size: 26px;
+    margin: 5px;
+}
+
+.summary-box p {
+    font-size: 14px;
+    margin: 5px;
+}
+
+.results-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.results-card th,
+.results-card td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #E6F0FA;
+}
+
+.results-card th {
+    background-color: #F2DDE2;
+    color: #596E83;
+}
+
+.download-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.download-links a {
+    text-decoration: none;
+    background-color: #B5CDE0;
+    color: #465B70;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.download-links a:hover {
+    background-color: #A2BED5;
+}
+/* PORT STATUS BADGES */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-open {
+    background-color: #D8F3DC;
+    color: #267A45;
+}
+
+.status-closed {
+    background-color: #F8D7DA;
+    color: #A83242;
+}
+
+.status-filtered {
+    background-color: #FFF1C7;
+    color: #927019;
+}
+
+.status-error {
+    background-color: #E8E1F5;
+    color: #70549A;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+/* Tablets and smaller screens */
+@media screen and (max-width: 768px) {
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sidebar nav a {
+        padding: 10px 12px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .scanner-card,
+    .results-card {
+        padding: 20px;
+    }
+}
+
+
+/* Mobile phones */
+@media screen and (max-width: 480px) {
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .top-header h1 {
+        font-size: 24px;
+    }
+
+    .scanner-card,
+    .results-card {
+        padding: 16px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .summary-box {
+        padding: 12px 6px;
+    }
+
+    .summary-box h3 {
+        font-size: 22px;
+    }
+
+    .summary-box p {
+        font-size: 12px;
+    }
+
+    .results-card {
+        overflow-x: auto;
+    }
+
+    .results-card table {
+        min-width: 450px;
+    }
+
+    .download-links {
+        flex-direction: column;
+    }
+
+    .download-links a {
+        text-align: center;
+    }
+
+    .scanner-card input,
+    .scanner-card button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
